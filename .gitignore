@@ -1,0 +1,70 @@
+# Dependencies
+node_modules/
+
+# Build and package output
+out/
+dist/
+*.vsix
+*.tgz
+
+# Test output
+.vscode-test/
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+
+# Tool and agent state
+.pendant/
+.playwright-mcp/
+.pi/
+.cache/
+.tmp/
+
+# Local reports
+audit-*.md
+
+# Logs and diagnostics
+*.log
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tsbuildinfo
+
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+.AppleDouble
+.LSOverride
+Icon?
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+desktop.ini
+
+# Linux
+.directory
+.Trash-*
+
+# Editors and IDEs
+.idea/
+*.swp
+*.swo
+*~
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Local secrets and keys
+.env
+.env.*
+!.env.example
+*.pem
+keys.json

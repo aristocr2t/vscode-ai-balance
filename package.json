@@ -1,0 +1,113 @@
+{
+  "name": "ai-balance",
+  "version": "0.1.0",
+  "description": "Kimi Code quota percentages and the DeepSeek balance in the VS Code status bar",
+  "keywords": [
+    "kimi",
+    "deepseek",
+    "quota",
+    "balance",
+    "usage",
+    "status bar"
+  ],
+  "author": "aristocr2t",
+  "homepage": "https://github.com/aristocr2t/vscode-ai-balance#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aristocr2t/vscode-ai-balance.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aristocr2t/vscode-ai-balance/issues"
+  },
+  "license": "MIT",
+  "main": "./out/extension.js",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -p . --watch",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package",
+    "test": "npm run compile && node --test out"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.0",
+    "@types/vscode": "1.85.0",
+    "@vscode/vsce": "^4.1.1",
+    "typescript": "^6.0.3"
+  },
+  "displayName": "AI Balance",
+  "publisher": "aristocr2t",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "categories": [
+    "Other"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "aiBalance.setKimiKey",
+        "title": "AI Balance: Set Kimi Code API Key"
+      },
+      {
+        "command": "aiBalance.setDeepseekKey",
+        "title": "AI Balance: Set DeepSeek API Key"
+      },
+      {
+        "command": "aiBalance.refresh",
+        "title": "AI Balance: Refresh"
+      }
+    ],
+    "configuration": {
+      "title": "AI Balance",
+      "properties": {
+        "aiBalance.kimiBaseUrl": {
+          "type": "string",
+          "default": "https://api.kimi.ai/coding/v1",
+          "description": "Kimi Code API base URL: https://api.kimi.ai/coding/v1 (international) or https://api.kimi.com/coding/v1 (China).",
+          "scope": "application"
+        },
+        "aiBalance.kimiYellowFrom": {
+          "type": "number",
+          "default": 0.9,
+          "description": "Kimi: share of the elapsed window where the yellow colour starts. 0.9 means yellow once 90% of the elapsed share is spent."
+        },
+        "aiBalance.kimiRedFrom": {
+          "type": "number",
+          "default": 1.1,
+          "description": "Kimi: share of the elapsed window where the red colour starts. Keep it above the yellow bound, otherwise the traffic light switches off."
+        },
+        "aiBalance.deepseekBaseUrl": {
+          "type": "string",
+          "default": "https://api.deepseek.com",
+          "description": "DeepSeek API base URL.",
+          "scope": "application"
+        },
+        "aiBalance.deepseekHourlyLimit": {
+          "type": "number",
+          "default": 0.2,
+          "description": "DeepSeek: hourly spend limit in dollars. Above the limit the text turns red, from the yellow bound yellow, otherwise neutral. 0 switches the traffic light off."
+        },
+        "aiBalance.deepseekYellowFrom": {
+          "type": "number",
+          "default": 0.7,
+          "description": "DeepSeek: share of the hourly limit where the yellow colour starts. 0.7 means yellow from 70% of the limit."
+        },
+        "aiBalance.deepseekRedFrom": {
+          "type": "number",
+          "default": 1.3,
+          "description": "DeepSeek: share of the hourly limit where the red colour starts. Keep it above the yellow bound, otherwise the traffic light switches off."
+        },
+        "aiBalance.refreshMinutes": {
+          "type": "number",
+          "default": 1,
+          "minimum": 1,
+          "description": "Refresh interval in minutes",
+          "maximum": 1440
+        }
+      }
+    }
+  }
+}
